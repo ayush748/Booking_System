@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* 🎨 THEME COLORS */
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --accent: #22c55e;
+
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+
+  /* SEATS */
+  --seat-available-bg: #064e3b;
+  --seat-available-border: #22c55e;
+
+  --seat-booked-bg: #7f1d1d;
+  --seat-booked-border: #ef4444;
+
+  --seat-floater-bg: #78350f;
+  --seat-floater-border: #f59e0b;
+
+  --seat-disabled-bg: #1e293b;
+  --seat-disabled-border: #475569;
+}
+
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: var(--text-main);
+  padding: 2rem;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+.header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.header p {
+  color: var(--text-muted);
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  gap: 2rem;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 320px;
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* FORM */
+.form-field {
+  margin-bottom: 1.2rem;
+}
+
+.form-field label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: block;
+}
+
+select, input[type="date"] {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #020617;
+  color: var(--text-main);
+}
+
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* BUTTON */
+.submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99,102,241,0.4);
+}
+
+.submit-btn:disabled {
+  background: #334155;
+  cursor: not-allowed;
+}
+
+/* MAIN */
+.main-content {
+  flex: 1;
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* NOTIFICATIONS */
+.notification {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.notification.success {
+  background: rgba(34,197,94,0.2);
+  border: 1px solid #22c55e;
+}
+
+.notification.error {
+  background: rgba(239,68,68,0.2);
+  border: 1px solid #ef4444;
+}
+
+/* GRID */
+.seating-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 10px;
+}
+
+/* SEAT */
+.seat {
+  height: 45px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+
+.seat:hover:not(.disabled):not(.booked) {
+  transform: scale(1.1);
+}
+
+/* TYPES */
+.seat.available {
+  background: var(--seat-available-bg);
+  border-color: var(--seat-available-border);
+}
+
+.seat.floater {
+  background: var(--seat-floater-bg);
+  border-color: var(--seat-floater-border);
+}
+
+.seat.booked {
+  background: var(--seat-booked-bg);
+  border-color: var(--seat-booked-border);
+  cursor: not-allowed;
+}
+
+.seat.disabled {
+  background: var(--seat-disabled-bg);
+  border-color: var(--seat-disabled-border);
+  cursor: not-allowed;
+}
+
+.seat.selected {
+  outline: 2px solid var(--primary);
+  transform: scale(1.1);
+}
+
+/* HEADINGS */
+h3 {
+  margin: 1.2rem 0;
+  font-weight: 600;
+}
+
+/* DEV TOOL */
+.dev-toggle {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.dev-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px dashed var(--border);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
